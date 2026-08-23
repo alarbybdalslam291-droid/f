@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>To Our Great Teacher</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #07111f;
+            color: #f5f1e8;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 17, 31, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 20px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        nav span {
+            color: #aaa;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(212, 175, 55, 0.12),
+                transparent 65%
+            );
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 900px;
+            animation: appear 1.5s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .small-title {
+            color: #d4af37;
+            font-family: Arial, sans-serif;
+            letter-spacing: 5px;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #d4af37;
+            font-style: italic;
+        }
+
+        .line {
+            width: 90px;
+            height: 1px;
+            background: #d4af37;
+            margin: 30px auto;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            font-family: Arial, sans-serif;
+            color: #b8c0ca;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 35px;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            letter-spacing: 2px;
+            font-size: 13px;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            background: #d4af37;
+            color: #07111f;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 110px 8%;
+            background: #0a1728;
+            text-align: center;
+        }
+
+        .section-title {
+            color: #d4af37;
+            font-family: Arial, sans-serif;
+            letter-spacing: 4px;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .about h2 {
+            font-size: 45px;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .about-text {
+            max-width: 750px;
+            margin: auto;
+            color: #b8c0ca;
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 2;
+        }
+
+        /* CARDS */
+
+        .cards {
+            max-width: 1100px;
+            margin: 70px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            padding: 40px 25px;
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            background: rgba(255,255,255,0.02);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+        }
+
+        .number {
+            color: #d4af37;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #929ba8;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .message-box {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .message h2 {
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: normal;
+            margin-bottom: 35px;
+        }
+
+        .message p {
+            color: #b8c0ca;
+            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 2.1;
+        }
+
+        .quote {
+            margin: 45px auto;
+            color: #d4af37;
+            font-size: 25px;
+            font-style: italic;
+        }
+
+        /* SIGNATURE */
+
+        .signature {
+            margin-top: 50px;
+        }
+
+        .signature .name {
+            color: #d4af37;
+            font-size: 28px;
+            font-style: italic;
+        }
+
+        .signature p {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #687383;
+            letter-spacing: 2px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px;
+            text-align: center;
+            border-top: 1px solid rgba(212,175,55,0.1);
+            color: #596474;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            nav span {
+                display: none;
+            }
+
+            .about h2 {
+                font-size: 36px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">A TRIBUTE</div>
+        <span>WITH RESPECT & GRATITUDE</span>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="small-title">
+                A Special Message
+            </div>
+
+            <h1>
+                To a Teacher Who
+                <span>Inspires Me</span>
+                More Than Anyone
+            </h1>
+
+            <div class="line"></div>
+
+            <p>
+                Some teachers teach subjects.
+                Great teachers leave an impact.
+                This page is a small expression of my
+                appreciation for everything you do.
+
+            </p>
+
+            <a href="#message" class="btn">
+                READ THE MESSAGE
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about">
+
+        <div class="section-title">
+            More Than A Teacher
+        </div>
+<!-- 
+        <h2>
+            The Difference You Make
+        </h2>
+
+        <p class="about-text">
+            Teaching is not simply about explaining lessons.
+            It is about patience, dedication, encouragement,
+            and believing in your students even when they
+            don't believe in themselves.
+            <br><br>
+            And that is what makes a truly great teacher.
+        </p>
+
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="number">
+                    01
+                </div>
+
+                <h3>
+                    Knowledge
+                </h3>
+
+                <p>
+                    You don't simply teach English.
+                    You give us the confidence to use it,
+                    understand it, and improve ourselves.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="number">
+                    02
+                </div>
+
+                <h3>
+                    Patience
+                </h3>
+
+                <p>
+                    Every question deserves an answer,
+                    and every student deserves someone
+                    who is willing to explain one more time.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="number">
+                    03
+                </div>
+
+                <h3>
+                    Inspiration
+                </h3>
+
+                <p>
+                    The lessons may end when the class is over,
+                    but the confidence and motivation you give
+                    us stay much longer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+ -->
+
+
+
+    <!-- الرساله -->
+
+    <section class="message" id="message">
+
+        <div class="message-box">
+
+            <div class="section-title">
+                A Few Words From The Heart
+            </div>
+
+            <h2>
+                Happy Birthday, Sir.
+            </h2>
+
+            <p>
+                On your special day, I wanted to say something
+                that goes beyond a simple "Happy Birthday."
+                <br><br>
+
+                Thank you for your patience, your dedication,
+                and for every effort you make to help us become
+                better students and better people.
+                <br><br>
+
+                A good teacher gives knowledge.
+                A great teacher gives confidence.
+                And a truly remarkable teacher leaves a lasting
+                impression on the lives of his students.
+                <br><br>
+                 
+            Honestly,
+             I will never forget that you played a major role
+              in helping me change my personality
+            , and I truly value every word you said to me.
+              <br><br>
+
+                I am genuinely grateful to have had the chance
+                to learn from you.
+            </p>
+
+            <div class="quote">
+                "A great teacher can change a life."
+            </div>
+
+            <div class="line"></div>
+
+            <div class="signature">
+
+                <div class="name">
+                    With Respect & Gratitude
+                </div>
+
+                <p>
+                    FROM YOUR STUDENT
+                </p>
+                <p>Alsayed Alarby</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        CREATED WITH your student ALsayed • 2026
+    </footer>
+
+</body>
+</html>
